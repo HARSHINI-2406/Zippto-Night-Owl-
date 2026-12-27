@@ -1,0 +1,9 @@
+Issue,Count,Detection and treatment
+Raw order rows,340249,Source rows before cleaning
+Duplicate order rows removed,3702,Repeated order_id values; retain one after UTC/IST normalization
+UTC-stamped raw rows,102224,created_at values ending in Z; convert to Asia/Kolkata
+Test rows,917,is_test = TRUE; exclude from analysis
+Raw city labels,4,Normalize case/whitespace and map to four canonical cities
+Refund rows after dedupe,10005,Separate negative REFUNDED rows; link -R to base order_id
+Cancelled rows after dedupe,8691,Exclude because only delivered orders are analyzed
+Clean delivered orders,316981,"Delivered, deduplicated, non-test rows"

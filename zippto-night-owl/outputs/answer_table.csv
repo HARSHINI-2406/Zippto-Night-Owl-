@@ -1,0 +1,13 @@
+Question,Answer,Query / method
+1,316981,SELECT COUNT(*) FROM cleaned_delivered_orders;
+2,Bengaluru: INR 32123771.74; Mumbai: INR 29164027.49; Gurugram: INR 17017372.66; Hyderabad: INR 16815852.52,"SELECT city, SUM(gmv)-SUM(refund_gmv) FROM launch_orders GROUP BY city ORDER BY 2 DESC;"
+3,16.890390615106547,SELECT 100.0*SUM(hour_band='Night')/COUNT(*) FROM launch_orders;
+4,Night 475.08; Day 575.30,"SELECT hour_band, AVG(gmv) FROM launch_orders GROUP BY hour_band;"
+5,Night 80.31%; Day 66.58%,"SELECT hour_band, 100.0*AVG(on_time) FROM launch_orders GROUP BY hour_band;"
+6,Night -21.52; Day 97.17,See sql/analysis_queries.sql Q6.
+7,Worst city: Hyderabad,See sql/analysis_queries.sql Q7.
+8,85.71587867975022,"WITH c AS (SELECT customer_id, COUNT(*) n FROM launch_orders WHERE hour_band='Night' GROUP BY customer_id) SELECT 100.0*AVG(n>=2) FROM c;"
+9,Night 2.72%; Day 1.81%,"SELECT hour_band,100.0*SUM(refund_gmv)/SUM(gmv) FROM launch_orders GROUP BY hour_band;"
+10,3702,SELECT COUNT(*) FROM raw_orders minus SELECT COUNT(*) FROM deduplicated_orders;
+11,102224,SELECT COUNT(*) FROM raw_orders WHERE created_at LIKE '%Z';
+12,Free delivery 0.7467; Control 0.6501; Lift 14.85%,"SELECT experiment_group, night_orders/assigned_users FROM assignment LEFT JOIN launch_orders GROUP BY experiment_group;"
